@@ -71,14 +71,8 @@
   if(!enabled||e.pointerType==='touch'||w<=650)return;
   const r=hero.getBoundingClientRect();
   hero.style.setProperty('--scene-x',((e.clientX-r.left)/r.width-.5)*18+'px');
-  hero.style.setProperty('--scene-tilt-x',((.5-(e.clientY-r.top)/r.height)*1.3)+'deg');
-  hero.style.setProperty('--scene-tilt-y',(((e.clientX-r.left)/r.width-.5)*1.8)+'deg');
  });
- hero.addEventListener('pointerleave',()=>{
-  hero.style.setProperty('--scene-x','0px');
-  hero.style.setProperty('--scene-tilt-x','0deg');
-  hero.style.setProperty('--scene-tilt-y','0deg');
- });
+ hero.addEventListener('pointerleave',()=>hero.style.setProperty('--scene-x','0px'));
  document.addEventListener('pointermove',e=>{
   const card=e.target.closest('.card');
   if(!card||!enabled||e.pointerType==='touch')return;

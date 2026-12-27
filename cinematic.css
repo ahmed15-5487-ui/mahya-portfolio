@@ -9,13 +9,8 @@ body{background:radial-gradient(ellipse at 85% 30%,#102536 0,transparent 35%),va
 .nav a{color:#d5e2e7}.nav a:hover{color:#83e0e8}
 .brand span{color:#fff0d8}.brand small{color:#deb477}
 .hero{background:#080e16;isolation:isolate;overflow:hidden}
-.hall-scene{position:absolute;inset:-3%;z-index:-2;overflow:hidden;background:url("./public/studio/gothic-palace-ai-concept.jpeg") center 48%/cover no-repeat;
- transform:perspective(1400px) translate3d(var(--scene-x,0px),var(--scene-y,0px),0) rotateX(var(--scene-tilt-x,0deg)) rotateY(var(--scene-tilt-y,0deg)) scale(1.035);
- transform-style:preserve-3d;will-change:transform}
-.hall-scene::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;mix-blend-mode:screen;
- background:radial-gradient(ellipse at 68% 63%,#81d7e82b,transparent 30%),linear-gradient(116deg,transparent 38%,#b4eff52b 48%,#ceb1ee20 52%,transparent 62%);
- background-size:100% 100%,260% 100%;background-position:center,100% 0;animation:scene-prism 18s ease-in-out infinite}
-@keyframes scene-prism{0%,100%{background-position:center,100% 0}50%{background-position:center,0 0}}
+.hall-scene{position:absolute;inset:-3%;z-index:-2;background:url("./hall-background.jpeg") center 48%/cover no-repeat;
+ transform:translate3d(var(--scene-x,0px),var(--scene-y,0px),0);will-change:transform}
 .hero:after{z-index:-1;background-image:linear-gradient(90deg,rgba(4,9,16,.85),rgba(5,12,20,.49) 28%,rgba(5,12,20,.05) 58%,rgba(5,12,20,.06)),
  linear-gradient(0deg,#080d1466,transparent 20%);background-size:cover;background-position:center}
 .hero:before{opacity:.17;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#65cfdf44 48%,transparent 62%);background-size:250% 100%}
@@ -60,6 +55,5 @@ body.light .header .nav a{color:#493a3a}
  .section{padding:48px 5%}.gallery{gap:18px 10px}
  .card-caption{padding:9px 0}
 }
-@media(prefers-reduced-motion:reduce){.hall-scene{will-change:auto;transform:none}.hall-scene::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.hall-scene{will-change:auto;transform:none}}
 .motion-off .hall-scene{transform:none;will-change:auto}
-.motion-off .hall-scene::before{animation:none}
