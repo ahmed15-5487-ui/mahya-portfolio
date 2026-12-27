@@ -46,6 +46,12 @@ for (const id of ["hero-title", "hero-photo", "collection", "gallery", "studio",
   assert(pageIds.get("index.html").has(id), `index.html is missing required ${id}`);
 }
 assert(index.includes("./story.html"), "The story chamber is not reachable from the portfolio");
+assert(index.includes("./holographic.css") && index.includes("./holographic.js"), "The home page is missing the holographic layer");
+assert(index.includes("./effects.css") && index.includes("./effects.js"), "The home page is missing its atmospheric effects");
+assert(index.includes("supplied concept art, not a documentary photograph"), "The hero concept backdrop is not identified");
+for (const file of ["effects.css", "effects.js"]) {
+  assert(fs.existsSync(path.join(root, file)), `Missing atmospheric effect file ${file}`);
+}
 
 const gallerySource = read("gallery-data.js");
 const galleryMatch = gallerySource.match(/^\s*window\.GALLERY\s*=\s*(\[[\s\S]*\]);?\s*$/);
@@ -67,6 +73,13 @@ for (const work of gallery) {
 
 const story = read("story.html");
 const storyScript = read("scripts/experience.js");
+assert(story.includes("./holographic.css") && story.includes("./holographic.js"), "The story chamber is missing the holographic layer");
+const holographicCss = read("holographic.css");
+const holographicScript = read("holographic.js");
+assert(holographicCss.includes("perspective("), "Holographic depth styles are missing");
+assert(holographicCss.includes("prefers-reduced-motion"), "Holographic styles are missing reduced-motion rules");
+assert(holographicScript.includes("pointermove") && holographicScript.includes("requestAnimationFrame"), "Pointer-driven holographic interaction is missing");
+assert(holographicScript.includes("(hover: hover) and (pointer: fine)"), "Holographic tilt is not restricted to fine pointers");
 const storyArray = storyScript.match(/const stories = \[([\s\S]*?)\n  \];/);
 assert(storyArray, "Story fragments are missing");
 const fragmentCount = [...storyArray[1].matchAll(/\boverline:/g)].length;
@@ -74,7 +87,7 @@ const fragmentButtons = [...story.matchAll(/data-story-index="(\d+)"/g)].map((ma
 assert(fragmentButtons.length === fragmentCount, "Story fragment controls do not match available stories");
 assert(fragmentButtons.every((value, index) => value === index), "Story fragment controls must be numbered consecutively");
 
-for (const file of ["style.css", "gallery-refinement.css"]) {
+for (const file of ["style.css", "gallery-refinement.css", "holographic.css"]) {
   assert(read(file).includes("prefers-reduced-motion"), `${file} is missing reduced-motion rules`);
 }
 

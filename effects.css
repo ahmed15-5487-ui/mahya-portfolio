@@ -1,0 +1,30 @@
+.header{background:rgba(23,24,35,.72);backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid #8bafbc55;box-shadow:0 5px 25px #0003}
+body.light .header{background:rgba(244,237,224,.8)}
+.hero:after{background-position:center,center calc(48% + var(--hall-shift,0px))}
+.hall-effects{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.75}
+.hero-copy{z-index:1}
+.hall-rose{position:absolute;z-index:2;right:3%;bottom:20px;width:58px;height:58px;border:1px solid #93d5df88;background:#14232ab0;border-radius:50%;padding:7px;box-shadow:0 0 18px #64c4dc55;cursor:pointer}
+.hall-rose img{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hall-rose:hover img,.hall-rose[aria-pressed=true] img{transform:rotate(90deg)}
+.motion-toggle{border:1px solid var(--rule);background:transparent;color:var(--muted);border-radius:20px;padding:6px 10px;font-size:11px}
+.card{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .22s ease}
+.card-media{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(125deg,#65d9df99,#a27bea88,#d1ad7555,#65d9df99) border-box;background-size:100% 100%,250% 250%;transition:box-shadow .25s,border-color .25s}
+.card:hover .card-media,.card:focus-visible .card-media{box-shadow:0 10px 32px #5ebaca38,0 0 12px #ae86ff30;animation:edge-flow 4s linear infinite}
+@keyframes edge-flow{to{background-position:0 0,250% 0}}
+.card-media:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,#a2eaff18 48%,transparent 65%);opacity:0;transition:opacity .25s}
+.card:hover .card-media:after{opacity:1}
+.studio-main,.studio-detail{border-color:#7ebfc4;box-shadow:0 0 20px #77c8d52b,0 10px 26px #0004}
+.motion-off *,.motion-off *:before,.motion-off *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:650px){.hall-rose{width:38px;height:38px;right:12px;bottom:12px}.motion-toggle{padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.hall-effects{display:none}.card,.card:hover .card-media{animation:none!important;transform:none!important}}
+.gallery-transition .gallery{view-transition-name:gallery-room}
+::view-transition-old(gallery-room){animation:room-out .34s ease both}
+::view-transition-new(gallery-room){animation:room-in .45s ease both}
+@keyframes room-out{to{opacity:0;transform:perspective(1100px) translateZ(-45px) rotateY(-2deg)}}
+@keyframes room-in{from{opacity:0;transform:perspective(1100px) translateZ(-45px) rotateY(2deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none!important}}
+.room-navigation::view-transition-old(root){animation:camera-out .3s ease both}
+.room-navigation::view-transition-new(root){animation:camera-in .4s ease both}
+@keyframes camera-out{to{opacity:0;transform:perspective(1200px) translateZ(35px)}}
+@keyframes camera-in{from{opacity:0;transform:perspective(1200px) translateZ(-35px)}to{opacity:1;transform:none}}
+@media(max-width:380px){.brand img{display:none}.header-inner{gap:8px}.header-actions{gap:6px}}

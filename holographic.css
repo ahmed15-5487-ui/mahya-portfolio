@@ -1,0 +1,146 @@
+/* The uploaded hall remains the full-resolution entrance background. */
+.hero {
+ background: #141b20;
+ isolation: isolate;
+}
+.hero:after {
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background-image:linear-gradient(90deg,rgba(12,15,21,.90) 0%,rgba(12,15,21,.64) 29%,rgba(12,15,21,.13) 60%,rgba(12,15,21,.10) 100%),url("./hall-background.jpeg");
+ background-size:cover;
+ background-position:center, center 48%;
+}
+.hero-inner {
+ display:flex;
+ min-height:clamp(550px,70vh,850px);
+ align-items:center;
+ padding:65px 8%;
+}
+.hero-copy {max-width:510px;color:#f6ead7}
+.hero-description,.hero .subtle {color:#e0d5cb}
+.hero .eyebrow,.hero h1 i {color:#e1bd84}
+.hero-visual {display:none}
+.hero:before {
+ z-index:0;
+ opacity:.14;
+ background:linear-gradient(115deg,transparent 32%,rgba(118,220,232,.20) 48%,transparent 62%);
+ background-size:250% 100%;
+ animation:hall-shimmer 12s ease-in-out infinite;
+}
+@keyframes hall-shimmer {
+ 0%,100% {background-position:100% 0}
+ 50% {background-position:0 0}
+}
+.primary {box-shadow:0 0 22px rgba(217,186,136,.20),inset 0 1px 0 rgba(255,255,255,.35)}
+.card-media,.studio-main,.studio-detail {box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.card {transition:transform .25s ease}
+@media (hover:hover) {
+ .card:hover {transform:translateY(-4px)}
+ .card:hover .card-media {border-color:#91c6ce;box-shadow:0 8px 24px rgba(91,180,199,.17)}
+}
+@media(max-width:650px) {
+ .hero-inner {min-height:570px;align-items:end;padding:200px 6% 38px}
+ .hero:after {
+  background-image:linear-gradient(0deg,rgba(12,15,21,.96),rgba(12,15,21,.62) 47%,rgba(12,15,21,.05) 80%),url("./hall-background.jpeg");
+  background-position:center,61% center;
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero:before {animation:none}
+ .card {transition:none}
+}
+@media(max-width:650px){.hero-inner{align-items:stretch;justify-content:flex-end}.hero-copy{width:100%;max-width:510px}.hero h1{font-size:clamp(53px,12vw,80px)}}
+
+/* Optical depth belongs to the frames, never to the source image files. */
+.hero-inner {
+ display:grid;
+ grid-template-columns:minmax(0,1.04fr) minmax(280px,.96fr);
+ min-height:clamp(620px,78vh,900px);
+ gap:clamp(28px,5vw,76px);
+}
+.hero-visual {display:flex;z-index:1}
+.hero-art-note {margin:14px 0 0;color:#d9d4db;font:11px/1.5 var(--sans);letter-spacing:.035em}
+.holo-target {
+ --holo-x:50%;
+ --holo-y:50%;
+ --tilt-x:0deg;
+ --tilt-y:0deg;
+ transform-style:preserve-3d;
+ transition:transform .42s cubic-bezier(.2,.7,.25,1),box-shadow .3s ease;
+}
+.holo-target.holo-active {will-change:transform}
+.portrait-frame.holo-target {
+ transform:perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+}
+.card.holo-target {
+ transform:perspective(950px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+}
+.card.holo-target:hover {transform:perspective(950px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px)}
+.studio-main.holo-target {
+ position:relative;
+ overflow:hidden;
+ transform:perspective(1050px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+}
+.studio-detail.holo-target {
+ transform:perspective(850px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(4deg);
+}
+.story-art .gallery-arch.holo-target {
+ position:relative;
+ overflow:hidden;
+ transform:perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+}
+.portrait-frame .arch,.card-media,.studio-main img,.studio-detail img,.story-art .gallery-arch img {
+ transform:translateZ(0);
+ backface-visibility:hidden;
+}
+.portrait-frame::after,.card-media::after,.studio-main::after,.studio-detail::after,.story-art .gallery-arch::after {
+ content:"";
+ position:absolute;
+ z-index:2;
+ inset:0;
+ pointer-events:none;
+ opacity:0;
+ background:
+  radial-gradient(circle at var(--holo-x) var(--holo-y),rgba(240,250,255,.34),transparent 34%),
+  linear-gradient(118deg,transparent 21%,rgba(106,227,241,.18) 43%,rgba(237,168,250,.16) 53%,transparent 76%),
+  repeating-linear-gradient(128deg,transparent 0 19px,rgba(186,239,250,.045) 20px 21px);
+ mix-blend-mode:screen;
+ transition:opacity .28s ease;
+}
+.portrait-frame::after {
+ inset:8px 8px 36px;
+ border-radius:48% 48% 1px 1px / 36% 36% 1px 1px;
+}
+.portrait-frame.holo-target:hover::after,.portrait-frame.holo-target:focus-within::after,
+.card.holo-target:hover .card-media::after,.card.holo-target:focus-visible .card-media::after,
+.studio-main.holo-target:hover::after,.studio-main.holo-target:focus-visible::after,
+.studio-detail.holo-target:hover::after,.studio-detail.holo-target:focus-visible::after,
+.story-art .gallery-arch.holo-target:hover::after,.story-art .gallery-arch.holo-target:focus-within::after {
+ opacity:.92;
+}
+.holo-target:focus-visible {outline:2px solid #a9e8ef;outline-offset:5px}
+@media(max-width:650px) {
+ .hero-inner {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:20px;
+  padding:115px 6% 38px;
+ }
+ .hero-visual {align-self:stretch}
+ .hero-rose {right:-18%;top:0;width:100%;opacity:.16}
+ .portrait-frame {width:min(75%,320px)}
+ .arch {height:auto;aspect-ratio:.75}
+ .hero-art-note {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .holo-target,.card.holo-target:hover {transform:none!important;transition:none!important}
+ .holo-target.holo-active {will-change:auto}
+ .portrait-frame.holo-target::after,.card.holo-target .card-media::after,
+ .studio-main.holo-target::after,.studio-detail.holo-target::after,
+ .story-art .gallery-arch.holo-target::after {transition:none}
+}
