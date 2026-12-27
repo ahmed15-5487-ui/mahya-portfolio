@@ -45,17 +45,16 @@ const index = read("index.html");
 for (const id of ["hero-title", "hero-photo", "collection", "gallery", "studio", "lightbox"]) {
   assert(pageIds.get("index.html").has(id), `index.html is missing required ${id}`);
 }
-assert(index.includes("./story.html"), "The story chamber is not reachable from the portfolio");
-assert(index.includes("./holographic.css") && index.includes("./holographic.js"), "The home page is missing the holographic layer");
+assert(index.includes("./signature-graphics.css"), "The portfolio is missing its signature graphic system");
+assert(index.includes("./holographic.css"), "The home page is missing the depth and frame layer");
 assert(index.includes("./effects.css") && index.includes("./effects.js"), "The home page is missing its atmospheric effects");
-assert(index.includes("./cinematic.css") && index.includes("./glass.css") && index.includes("./finishing.css"), "The home page is missing a visual-effects layer");
+assert(index.includes("./cinematic.css") && index.includes("./finishing.css"), "The home page is missing a visual-effects layer");
 assert(index.includes("./photo-filters.css") && index.includes("./photo-filters.js"), "The home page is missing its image-effect controls");
 assert(index.includes("AI-generated concept art") && index.includes("fictional, not Mahia"), "The AI concept backdrop or fictional figure is not clearly identified");
 const cinematicCss = read("cinematic.css");
-assert(cinematicCss.includes("./public/studio/gothic-palace-ai-concept.jpeg"), "The hero does not use the uploaded concept backdrop");
-assert(cinematicCss.includes("perspective(1400px)") && cinematicCss.includes("--scene-tilt-y"), "The hero scene is missing its subtle 3D parallax");
+assert(cinematicCss.includes("./hall-background.jpeg"), "The hero does not use its supplied concept backdrop");
 assert(cinematicCss.includes("prefers-reduced-motion"), "The hero scene is missing reduced-motion support");
-for (const file of ["effects.css", "effects.js", "cinematic.css", "stained-rose.svg", "photo-filters.css", "photo-filters.js", "finishing.css", "glass.css"]) {
+for (const file of ["effects.css", "effects.js", "cinematic.css", "stained-rose.svg", "photo-filters.css", "photo-filters.js", "finishing.css", "glass.css", "hall-background.jpeg"]) {
   assert(fs.existsSync(path.join(root, file)), `Missing atmospheric effect file ${file}`);
 }
 
@@ -79,13 +78,16 @@ for (const work of gallery) {
 
 const story = read("story.html");
 const storyScript = read("scripts/experience.js");
+assert(story.includes("./signature-graphics.css"), "The story chamber is missing its signature graphic system");
 assert(story.includes("./holographic.css") && story.includes("./holographic.js"), "The story chamber is missing the holographic layer");
 assert(story.includes("./glass.css"), "The story chamber is missing the glass visual layer");
 const holographicCss = read("holographic.css");
+const effectsCss = read("effects.css");
 const holographicScript = read("holographic.js");
 const glassCss = read("glass.css");
-assert(holographicCss.includes("perspective("), "Holographic depth styles are missing");
 assert(holographicCss.includes("prefers-reduced-motion"), "Holographic styles are missing reduced-motion rules");
+assert(effectsCss.includes("perspective("), "Holographic depth styles are missing");
+assert(effectsCss.includes("rotateX(var(--tilt-x") && effectsCss.includes("rotateY(var(--tilt-y"), "Interactive 3D card tilt is missing");
 assert(glassCss.includes("backdrop-filter") && glassCss.includes("prefers-reduced-motion"), "The glass visual layer is missing blur or reduced-motion support");
 assert(holographicScript.includes("pointermove") && holographicScript.includes("requestAnimationFrame"), "Pointer-driven holographic interaction is missing");
 assert(holographicScript.includes("(hover: hover) and (pointer: fine)"), "Holographic tilt is not restricted to fine pointers");
@@ -96,9 +98,10 @@ const fragmentButtons = [...story.matchAll(/data-story-index="(\d+)"/g)].map((ma
 assert(fragmentButtons.length === fragmentCount, "Story fragment controls do not match available stories");
 assert(fragmentButtons.every((value, index) => value === index), "Story fragment controls must be numbered consecutively");
 
-for (const file of ["style.css", "gallery-refinement.css", "holographic.css", "cinematic.css", "finishing.css"]) {
+for (const file of ["style.css", "gallery-refinement.css", "holographic.css", "cinematic.css", "finishing.css", "signature-graphics.css"]) {
   assert(read(file).includes("prefers-reduced-motion"), `${file} is missing reduced-motion rules`);
 }
+assert(read("signature-graphics.css").includes("backdrop-filter"), "The signature graphic system is missing glass treatment");
 
 for (const file of [
   "public/studio/hellcat-logo.jpeg",

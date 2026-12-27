@@ -24,29 +24,10 @@ Run `npm run verify` to check both pages, unique and valid IDs and links, all 50
 
 The project keeps the archive and supplied studio images in local assets. The storm-lit ruined-studio images are concept art, not documentary imagery of Mahia. Story copy distinguishes imaginative reflection from supplied biography and limited public-profile details. Optional narration uses a device-provided speech voice; no voice is cloned.
 
-## Twenty signature visual motifs
+## Signature graphic system
 
-The graphic system combines restrained effects and usable controls rather than stacking unrelated animations:
+The visual pass selects the highest-impact modern treatments and uses them as one design language, not fifty competing effects: storm-slate and oxidized-teal lighting, editorial serif typography, an architectural glass hero, a separately framed and unchanged portrait, numbered archive cards, tactile filter/slide controls, and a matching story-chamber panel. Existing parallax, holographic glints, rain, candlelight, and floor reflections remain restrained accents.
 
-1. AI-generated ruined-palace backdrop, clearly labeled as fictional concept art.
-2. Separate, unaltered portrait foreground in an architectural arch.
-3. Pointer-responsive camera parallax across the scene.
-4. Very slight 3D scene tilt, with a static mobile/reduced-motion fallback.
-5. Prismatic glass sheen over the background.
-6. Frosted-glass masthead and hero copy panel.
-7. Layered teal, plum, and antique-gold edge lighting.
-8. Subtle perspective tilt on gallery frames.
-9. Holographic light reflection that follows a fine pointer.
-10. Stained-glass rose control with a rotating detail.
-11. Fine rain streaks over the concept scene.
-12. Warm candle-glow blooms mapped to the background artwork.
-13. Small floor-reflection rings.
-14. Arched, responsive portrait framing.
-15. Gradient glass frames around the archive cards.
-16. Category-filtered collection with progressive expansion.
-17. Optional client-side photo-effect presets; originals remain unchanged.
-18. Keyboard/touch-operable image viewer with navigation.
-19. Source-aware, selectable story fragments with opt-in speech.
-20. Day/night palettes, a motion switch, focus states, and reduced-motion support.
+The `signature-graphics.css` layer carries the shared glass, type, focus, responsive, and day/night refinements across both pages. It uses local system fonts and CSS-only decoration; it adds no third-party runtime dependency and does not rewrite, recolor, or recompress the supplied source photographs.
 
 `PORTFOLIO_MASTER_PROMPT.md` documents the current art direction and page scope. The supplied Piku photographs remain in `public/studio/`; the current portfolio prompt excludes a cat chapter from the interface.
