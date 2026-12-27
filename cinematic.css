@@ -1,0 +1,59 @@
+:root{
+ --bg:#080d14;--surface:#101a25;--panel:#142330;--ink:#fff0d8;
+ --muted:#b5c4cf;--gold:#e4b76e;--rule:rgba(132,185,201,.22);
+ --studio:#0e1c27;--button:#e7bd78;--button-ink:#16100b;
+}
+body{background:radial-gradient(ellipse at 85% 30%,#102536 0,transparent 35%),var(--bg)}
+.header{background:rgba(7,15,25,.86);border-bottom:1px solid #71cad64d;box-shadow:0 8px 32px #0006}
+.header-inner{height:76px}
+.nav a{color:#d5e2e7}.nav a:hover{color:#83e0e8}
+.brand span{color:#fff0d8}.brand small{color:#deb477}
+.hero{background:#080e16;isolation:isolate;overflow:hidden}
+.hall-scene{position:absolute;inset:-3%;z-index:-2;background:url("./hall-background.jpeg") center 48%/cover no-repeat;
+ transform:translate3d(var(--scene-x,0px),var(--scene-y,0px),0);will-change:transform}
+.hero:after{z-index:-1;background-image:linear-gradient(90deg,rgba(4,9,16,.85),rgba(5,12,20,.49) 28%,rgba(5,12,20,.05) 58%,rgba(5,12,20,.06)),
+ linear-gradient(0deg,#080d1466,transparent 20%);background-size:cover;background-position:center}
+.hero:before{opacity:.17;pointer-events:none;background:linear-gradient(115deg,transparent 32%,#65cfdf44 48%,transparent 62%);background-size:250% 100%}
+.hero-inner{min-height:clamp(570px,76vh,900px);padding:70px 7%}
+.hero-copy{max-width:560px;color:#fff0d8;text-shadow:0 2px 18px #0008}
+.hero h1{font-size:clamp(80px,9.2vw,155px);line-height:.88;letter-spacing:-.065em;margin:28px 0 25px}
+.hero h1 i,.hero .eyebrow{color:#f0c17b}
+.hero-description{color:#d9e5e7;font-size:clamp(19px,1.65vw,26px);max-width:420px}
+.hero .subtle{color:#d9e5e7}.primary{background:linear-gradient(135deg,#f6d499,#c99249);color:#17110a;border-color:#f1cb8b;box-shadow:0 5px 28px #dca65738}
+.hall-effects{opacity:.85}
+.hall-rose{width:72px;height:72px;background:radial-gradient(circle,#183b49,#08151f);border-color:#80d7df;box-shadow:0 0 25px #62cbd653,inset 0 0 12px #67ced633}
+.section{position:relative;padding:clamp(62px,8vw,125px) 6%}
+.collection{background:radial-gradient(ellipse at 95% 8%,#16435466,transparent 36%),linear-gradient(145deg,#0b121d,#080e16 65%)}
+h2{letter-spacing:-.06em;color:var(--ink)}h2 i{color:#e4b76e}
+.section-heading{padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.eyebrow{color:#8bd6df}.line{background:#8bd6df}
+.filter-bar{border-top:0}.filter-bar button{background:#13232b;color:#c1d4dc;border-color:#42738180}
+.filter-bar button[aria-pressed=true]{background:#e4b76e;color:#131922;border-color:#e4b76e}
+.gallery{gap:30px 20px;perspective:1200px}
+.card-media{border:1px solid transparent;border-radius:3px;box-shadow:0 8px 22px #0008;background:linear-gradient(#10202c,#10202c) padding-box,linear-gradient(125deg,#68d6dcaa,#a08aff77,#d4a65d99) border-box}
+.card-caption{padding:13px 0;border-color:#31505f}.card-caption strong{color:#f3e3ca}.card-caption small{color:#8bcbd4}
+.card:hover .card-media,.card:focus-visible .card-media{box-shadow:0 16px 38px #000a,0 0 18px #6dcddd44}
+.studio{background:radial-gradient(ellipse at 20% 50%,#163b4c,#0b1621 65%);border-color:#46829366}
+.studio-main,.studio-detail{background:#10222e;border-color:#78c9d1}
+.footer{background:#080d14}
+body.light{--bg:#f2e9d9;--surface:#f9f1e3;--panel:#dfd0b9;--ink:#30232a;--muted:#64575a;--gold:#805a35;--rule:#8b746644;--studio:#e6d8c2}
+body.light .collection,body.light .studio,body.light .footer{background:var(--bg)}
+body.light .card-caption strong,body.light .card-caption small,body.light .brand span{color:var(--ink)}
+body.light .eyebrow{color:#366876}
+body.light .section-heading h2 i{color:#805a35}
+body.light .header .nav a{color:#493a3a}
+@media(max-width:650px){
+ .header-inner{height:64px}
+ .hero-inner{min-height:0;padding:clamp(250px,75vw,410px) 6% 36px;align-items:stretch;justify-content:flex-end}
+ .hall-scene{inset:0 0 auto;height:clamp(290px,86vw,470px);background-position:61% center;transform:none;will-change:auto}
+ .hero:after{background:linear-gradient(0deg,#080e16 0%,#080e16 23%,#080e16e8 38%,transparent 67%)}
+ .hero:before{display:none}
+ .hero h1{font-size:clamp(58px,14vw,88px);margin:16px 0;line-height:.92}
+ .hero-description{font-size:18px}
+ .hero-copy{width:100%;max-width:none}
+ .hall-rose{width:38px;height:38px;top:12px;bottom:auto;right:12px}
+ .section{padding:48px 5%}.gallery{gap:18px 10px}
+ .card-caption{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){.hall-scene{will-change:auto;transform:none}}
+.motion-off .hall-scene{transform:none;will-change:auto}

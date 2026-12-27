@@ -48,8 +48,10 @@ for (const id of ["hero-title", "hero-photo", "collection", "gallery", "studio",
 assert(index.includes("./story.html"), "The story chamber is not reachable from the portfolio");
 assert(index.includes("./holographic.css") && index.includes("./holographic.js"), "The home page is missing the holographic layer");
 assert(index.includes("./effects.css") && index.includes("./effects.js"), "The home page is missing its atmospheric effects");
+assert(index.includes("./cinematic.css") && index.includes("./glass.css"), "The home page is missing its glass visual layer");
+assert(index.includes("./photo-filters.css") && index.includes("./photo-filters.js"), "The home page is missing its image-effect controls");
 assert(index.includes("supplied concept art, not a documentary photograph"), "The hero concept backdrop is not identified");
-for (const file of ["effects.css", "effects.js"]) {
+for (const file of ["effects.css", "effects.js", "cinematic.css", "stained-rose.svg", "photo-filters.css", "photo-filters.js", "glass.css"]) {
   assert(fs.existsSync(path.join(root, file)), `Missing atmospheric effect file ${file}`);
 }
 
@@ -74,10 +76,13 @@ for (const work of gallery) {
 const story = read("story.html");
 const storyScript = read("scripts/experience.js");
 assert(story.includes("./holographic.css") && story.includes("./holographic.js"), "The story chamber is missing the holographic layer");
+assert(story.includes("./glass.css"), "The story chamber is missing the glass visual layer");
 const holographicCss = read("holographic.css");
 const holographicScript = read("holographic.js");
+const glassCss = read("glass.css");
 assert(holographicCss.includes("perspective("), "Holographic depth styles are missing");
 assert(holographicCss.includes("prefers-reduced-motion"), "Holographic styles are missing reduced-motion rules");
+assert(glassCss.includes("backdrop-filter") && glassCss.includes("prefers-reduced-motion"), "The glass visual layer is missing blur or reduced-motion support");
 assert(holographicScript.includes("pointermove") && holographicScript.includes("requestAnimationFrame"), "Pointer-driven holographic interaction is missing");
 assert(holographicScript.includes("(hover: hover) and (pointer: fine)"), "Holographic tilt is not restricted to fine pointers");
 const storyArray = storyScript.match(/const stories = \[([\s\S]*?)\n  \];/);

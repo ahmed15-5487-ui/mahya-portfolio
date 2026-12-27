@@ -12,6 +12,8 @@ Run `npm run verify` to check both pages, unique and valid IDs and links, all 50
 
 - The home page presents 50 selected archive works with category filters, an expandable collection, portrait slides, and a keyboard- and touch-operable image viewer.
 - Holographic lighting and a subtle pointer-driven 3D tilt add depth to the portrait, gallery frames, studio images, and story artwork without editing source photos.
+- Layered frosted-glass panels, prismatic frame edges, and restrained glass lighting carry through both pages while keeping type and the photographs clear.
+- Optional image-effect presets are applied in the browser only; the original photo files remain unchanged.
 - The entrance layers gentle rain, candlelight and floor reflections over its clearly labeled concept backdrop, with an on-page motion control.
 - The story chamber presents six randomly selected, source-labeled fragments. Visitors can choose a fragment, request browser-based narration, and toggle its storm effect.
 - A theme control, responsive navigation, skip links, descriptive image text, and reduced-motion styles support different preferences and input methods.

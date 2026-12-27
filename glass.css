@@ -1,0 +1,260 @@
+:root {
+  --glass-fill: rgba(13, 25, 38, .68);
+  --glass-soft: rgba(21, 37, 51, .58);
+  --glass-edge: rgba(190, 229, 239, .27);
+  --glass-highlight: rgba(246, 252, 255, .18);
+  --glass-shadow: 0 18px 48px rgba(2, 7, 14, .34), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+body.light,
+body.day-theme {
+  --glass-fill: rgba(249, 242, 231, .76);
+  --glass-soft: rgba(255, 250, 241, .67);
+  --glass-edge: rgba(255, 255, 255, .67);
+  --glass-highlight: rgba(255, 255, 255, .62);
+  --glass-shadow: 0 18px 46px rgba(57, 39, 39, .14), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+.header,
+.masthead,
+.masthead.is-stuck {
+  border-bottom: 1px solid var(--glass-edge);
+  background:
+    linear-gradient(115deg, rgba(22, 43, 58, .72), rgba(30, 25, 42, .62) 55%, rgba(13, 39, 45, .68));
+  box-shadow: var(--glass-shadow), 0 8px 30px rgba(0, 0, 0, .22);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-copy,
+.story-instrument,
+.story-index-rail {
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .09), transparent 36%),
+    var(--glass-fill);
+  box-shadow: var(--glass-shadow), 0 0 32px rgba(107, 188, 206, .08);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+}
+
+.hero-copy {
+  padding: clamp(20px, 3.2vw, 38px);
+}
+
+.story-instrument {
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.story-index-rail {
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.portrait-frame,
+.gallery-arch,
+.portrait-card,
+.moon-art-frame,
+.fragment-frame,
+.room-layout,
+.studio-main,
+.studio-detail {
+  border-color: var(--glass-edge);
+  background:
+    linear-gradient(145deg, rgba(238, 251, 255, .18), rgba(117, 153, 183, .04) 48%, rgba(184, 146, 207, .1)),
+    var(--glass-soft);
+  box-shadow: var(--glass-shadow), 0 18px 48px rgba(0, 0, 0, .24);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+.portrait-frame {
+  border-width: 1px;
+}
+
+.card.holo-target {
+  padding: 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .08), transparent 48%),
+    var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.card-media {
+  border: 1px solid rgba(207, 238, 245, .3);
+  border-radius: 9px;
+}
+
+.card-index {
+  border-radius: 7px;
+  background: rgba(8, 17, 26, .68);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.filter-bar {
+  padding: 12px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 18px;
+  background: var(--glass-soft);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+}
+
+.filter-bar button:not([aria-pressed="true"]),
+.theme,
+.menu,
+.motion-toggle,
+.slide-controls button,
+.outline,
+.story-voice,
+.fragment-index,
+.weather-switch,
+.story-exit,
+.tool-button,
+.menu-button,
+.mobile-menu:not([hidden]) {
+  border-color: var(--glass-edge);
+  background-color: var(--glass-soft);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+.story-exit {
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  padding: 8px 13px;
+}
+
+.filter-bar button:not([aria-pressed="true"]):hover,
+.theme:hover,
+.slide-controls button:hover,
+.outline:hover,
+.story-voice:hover,
+.fragment-index:hover,
+.tool-button:hover,
+.menu-button:hover {
+  border-color: rgba(191, 237, 247, .62);
+  background-color: rgba(133, 186, 202, .2);
+}
+
+.primary,
+.story-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .48), 0 8px 26px rgba(213, 166, 96, .22);
+}
+
+.dialog,
+dialog {
+  border-color: var(--glass-edge);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow), 0 25px 80px rgba(0, 0, 0, .4);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+}
+
+.story-footnote {
+  border-top: 1px solid var(--glass-edge);
+  background: linear-gradient(135deg, rgba(37, 66, 78, .2), rgba(55, 37, 61, .15));
+}
+
+.hero-art-note,
+.story-source,
+.story-voice-note {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .46);
+}
+
+body.light .header,
+body.light .masthead,
+body.light .masthead.is-stuck,
+body.day-theme .header,
+body.day-theme .masthead,
+body.day-theme .masthead.is-stuck {
+  background: linear-gradient(115deg, rgba(250, 245, 234, .82), rgba(238, 222, 226, .76) 55%, rgba(220, 237, 231, .82));
+  box-shadow: var(--glass-shadow), 0 8px 28px rgba(57, 39, 39, .1);
+}
+
+body.light .hero-copy {
+  color: #30242a;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .5), transparent 45%), rgba(247, 239, 227, .8);
+}
+
+body.light .hero-description,
+body.light .hero .subtle,
+body.light .hero-art-note {
+  color: #40343a;
+}
+
+body.day-theme .story-instrument,
+body.day-theme .story-index-rail {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .56), transparent 46%), var(--glass-fill);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .header,
+  .masthead,
+  .masthead.is-stuck,
+  .hero-copy,
+  .story-instrument,
+  .story-index-rail,
+  .card.holo-target,
+  .filter-bar {
+    background-color: rgba(12, 21, 32, .94);
+  }
+
+  body.light .header,
+  body.light .masthead,
+  body.light .masthead.is-stuck,
+  body.light .hero-copy,
+  body.day-theme .masthead,
+  body.day-theme .masthead.is-stuck,
+  body.day-theme .story-instrument,
+  body.day-theme .story-index-rail {
+    background-color: rgba(247, 239, 227, .97);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-copy {
+    border-radius: 15px;
+  }
+
+  .story-instrument {
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .story-index-rail {
+    padding: 12px;
+  }
+
+  .card.holo-target {
+    padding: 6px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .masthead,
+  .hero-copy,
+  .story-instrument,
+  .story-index-rail,
+  .card.holo-target,
+  .filter-bar,
+  .card-media {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

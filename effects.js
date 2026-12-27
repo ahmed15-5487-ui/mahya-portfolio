@@ -5,11 +5,12 @@
  let enabled=!reduced.matches, visible=true, frame=0, last=0, w=0,h=0,scale=1,ox=0,oy=0;
  const toggle=document.createElement('button');
  toggle.type='button';toggle.className='motion-toggle';actions.prepend(toggle);
+ const scene=document.createElement('div');scene.className='hall-scene';scene.setAttribute('aria-hidden','true');hero.prepend(scene);
  const canvas=document.createElement('canvas');canvas.className='hall-effects';canvas.setAttribute('aria-hidden','true');hero.prepend(canvas);
  const ctx=canvas.getContext('2d');
  const rose=document.createElement('button');rose.type='button';rose.className='hall-rose';
  rose.setAttribute('aria-label','Rotate rose window');rose.setAttribute('aria-pressed','false');
- const icon=document.createElement('img');icon.src='./rose.svg';icon.alt='';rose.append(icon);hero.append(rose);
+ const icon=document.createElement('img');icon.src='./stained-rose.svg';icon.alt='';rose.append(icon);hero.append(rose);
  rose.addEventListener('click',()=>rose.setAttribute('aria-pressed',String(rose.getAttribute('aria-pressed')!=='true')));
  const drops=Array.from({length:105},()=>({x:Math.random(),y:Math.random(),speed:.35+Math.random()*.65}));
  // Positions correspond to candles and wet floor in the uploaded image.
@@ -17,13 +18,17 @@
  function resize(){
   const r=hero.getBoundingClientRect();w=r.width;h=r.height;
   const d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
-  scale=Math.max(w/2688,h/1512);
-  ox=(w-2688*scale)*(w<=650?.61:.5);
-  oy=(h-1512*scale)*.48;
+  const sr=scene.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+  scale=Math.max(sr.width/2688,sr.height/1512);
+  ox=sr.left-hr.left+(sr.width-2688*scale)*(w<=650?.61:.5);
+  oy=sr.top-hr.top+(sr.height-1512*scale)*(w<=650?.5:.48);
  }
  function draw(t){
   frame=0;if(!enabled||!visible||document.hidden)return;
-  const dt=Math.min(40,t-(last||t));last=t;ctx.clearRect(0,0,w,h);
+  if(last&&t-last<32){frame=requestAnimationFrame(draw);return}
+  const dt=Math.min(60,t-(last||t));last=t;ctx.clearRect(0,0,w,h);
+  const sceneRect=scene.getBoundingClientRect(),heroRect=hero.getBoundingClientRect();
+  ctx.save();ctx.beginPath();ctx.rect(sceneRect.left-heroRect.left,sceneRect.top-heroRect.top,sceneRect.width,sceneRect.height);ctx.clip();
   ctx.lineWidth=1;
   for(const p of drops){
    p.y+=dt*.00038*p.speed;p.x-=dt*.000035*p.speed;
@@ -43,7 +48,7 @@
    const x=w*(.18+i*.084),y=h*(.83+Math.sin(t*.0007+i)*.025);
    ctx.strokeStyle='rgba(139,211,223,.075)';ctx.beginPath();ctx.ellipse(x,y,15+8*Math.sin(t*.001+i),1.5,0,0,Math.PI*2);ctx.stroke();
   }
-  frame=requestAnimationFrame(draw);
+  ctx.restore();frame=requestAnimationFrame(draw);
  }
  function update(){
   document.body.classList.toggle('motion-off',!enabled);
@@ -60,8 +65,14 @@
  let pending=false;
  addEventListener('scroll',()=>{
   if(pending||!enabled)return;pending=true;
-  requestAnimationFrame(()=>{hero.style.setProperty('--hall-shift',Math.min(24,scrollY*.045)+'px');pending=false});
+  requestAnimationFrame(()=>{hero.style.setProperty('--scene-y',Math.min(22,scrollY*.04)+'px');pending=false});
  },{passive:true});
+ hero.addEventListener('pointermove',e=>{
+  if(!enabled||e.pointerType==='touch'||w<=650)return;
+  const r=hero.getBoundingClientRect();
+  hero.style.setProperty('--scene-x',((e.clientX-r.left)/r.width-.5)*18+'px');
+ });
+ hero.addEventListener('pointerleave',()=>hero.style.setProperty('--scene-x','0px'));
  document.addEventListener('pointermove',e=>{
   const card=e.target.closest('.card');
   if(!card||!enabled||e.pointerType==='touch')return;
