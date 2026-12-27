@@ -26,7 +26,7 @@ The project keeps the archive and supplied studio images in local assets. The st
 
 ## Signature graphic system
 
-The visual pass selects the highest-impact modern treatments and uses them as one design language, not fifty competing effects: storm-slate and oxidized-teal lighting, editorial serif typography, an architectural glass hero, a separately framed and unchanged portrait, numbered archive cards, tactile filter/slide controls, and a matching story-chamber panel. Existing parallax, holographic glints, rain, candlelight, and floor reflections remain restrained accents.
+The visual pass selects the highest-impact modern treatments and uses them as one design language, not fifty competing effects: storm-slate and oxidized-teal lighting, editorial serif typography, an architectural glass hero, numbered archive cards, tactile filter controls, and a matching story-chamber panel. The supplied photos remain separate and unaltered in the archive. Existing parallax, holographic glints, rain, candlelight, and floor reflections remain restrained accents.
 
 The `signature-graphics.css` layer carries the shared glass, type, focus, responsive, and day/night refinements across both pages. It uses local system fonts and CSS-only decoration; it adds no third-party runtime dependency and does not rewrite, recolor, or recompress the supplied source photographs.
 
