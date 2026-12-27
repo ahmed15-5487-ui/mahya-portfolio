@@ -48,10 +48,14 @@ for (const id of ["hero-title", "hero-photo", "collection", "gallery", "studio",
 assert(index.includes("./story.html"), "The story chamber is not reachable from the portfolio");
 assert(index.includes("./holographic.css") && index.includes("./holographic.js"), "The home page is missing the holographic layer");
 assert(index.includes("./effects.css") && index.includes("./effects.js"), "The home page is missing its atmospheric effects");
-assert(index.includes("./cinematic.css") && index.includes("./glass.css"), "The home page is missing its glass visual layer");
+assert(index.includes("./cinematic.css") && index.includes("./glass.css") && index.includes("./finishing.css"), "The home page is missing a visual-effects layer");
 assert(index.includes("./photo-filters.css") && index.includes("./photo-filters.js"), "The home page is missing its image-effect controls");
-assert(index.includes("supplied concept art, not a documentary photograph"), "The hero concept backdrop is not identified");
-for (const file of ["effects.css", "effects.js", "cinematic.css", "stained-rose.svg", "photo-filters.css", "photo-filters.js", "glass.css"]) {
+assert(index.includes("AI-generated concept art") && index.includes("fictional, not Mahia"), "The AI concept backdrop or fictional figure is not clearly identified");
+const cinematicCss = read("cinematic.css");
+assert(cinematicCss.includes("./public/studio/gothic-palace-ai-concept.jpeg"), "The hero does not use the uploaded concept backdrop");
+assert(cinematicCss.includes("perspective(1400px)") && cinematicCss.includes("--scene-tilt-y"), "The hero scene is missing its subtle 3D parallax");
+assert(cinematicCss.includes("prefers-reduced-motion"), "The hero scene is missing reduced-motion support");
+for (const file of ["effects.css", "effects.js", "cinematic.css", "stained-rose.svg", "photo-filters.css", "photo-filters.js", "finishing.css", "glass.css"]) {
   assert(fs.existsSync(path.join(root, file)), `Missing atmospheric effect file ${file}`);
 }
 
@@ -92,7 +96,7 @@ const fragmentButtons = [...story.matchAll(/data-story-index="(\d+)"/g)].map((ma
 assert(fragmentButtons.length === fragmentCount, "Story fragment controls do not match available stories");
 assert(fragmentButtons.every((value, index) => value === index), "Story fragment controls must be numbered consecutively");
 
-for (const file of ["style.css", "gallery-refinement.css", "holographic.css"]) {
+for (const file of ["style.css", "gallery-refinement.css", "holographic.css", "cinematic.css", "finishing.css"]) {
   assert(read(file).includes("prefers-reduced-motion"), `${file} is missing reduced-motion rules`);
 }
 
@@ -104,6 +108,7 @@ for (const file of [
   "public/studio/piku-caption.jpeg",
   "public/studio/piku-closeup.jpeg",
   "public/studio/piku-glimpse.jpeg",
+  "public/studio/gothic-palace-ai-concept.jpeg",
 ]) {
   assert(fs.existsSync(path.join(root, file)), `Missing supplied studio asset ${file}`);
 }

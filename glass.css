@@ -175,6 +175,20 @@ dialog {
   text-shadow: 0 1px 8px rgba(0, 0, 0, .46);
 }
 
+.hero-art-note {
+  display: table;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgba(228, 183, 110, .58);
+  border-left: 3px solid #e4b76e;
+  border-radius: 8px;
+  background: rgba(6, 14, 23, .82);
+  color: #fff0d8;
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: .045em;
+}
+
 body.light .header,
 body.light .masthead,
 body.light .masthead.is-stuck,
@@ -194,6 +208,11 @@ body.light .hero-description,
 body.light .hero .subtle,
 body.light .hero-art-note {
   color: #40343a;
+}
+
+body.light .hero-art-note {
+  border-color: rgba(128, 90, 53, .42);
+  background: rgba(249, 242, 231, .92);
 }
 
 body.day-theme .story-instrument,
