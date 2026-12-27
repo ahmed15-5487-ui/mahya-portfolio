@@ -1,0 +1,10 @@
+{
+  "name": "mahia-naz-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070911" />
+    <meta name="description" content="Short, source-aware reflections on art, memory, and culture in Mahia Naz's story chamber." />
+    <title>The Story Chamber — Mahia Naz</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070911'/%3E%3Cpath d='M13 48V16l19 23 19-23v32' fill='none' stroke='%23e4d4fc' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="./public/experience/ruins-canvas-standing.jpeg" fetchpriority="high" />
+    <link rel="stylesheet" href="./experience.css" />
+    <link rel="stylesheet" href="./gallery-refinement.css" />
+    <script src="./scripts/experience.js" defer></script>
+    
+  </head>
+  <body class="cinematic-site story-cinematic storm-on" data-page="story">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-fill"></span></div>
+    <header class="masthead">
+      <a class="wordmark" href="./index.html" aria-label="Mahia Naz, return to the Painted Hall">
+        <img class="wordmark-signature" src="./public/experience/mahia-signature.svg" alt="" width="130" height="36" /><span class="wordmark-caption">Artist portfolio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="./index.html#collection">Collection</a>
+        <a href="./index.html#studio">Studio</a>
+        <a class="current-nav" href="./story.html" aria-current="page">Story chamber</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="tool-button theme-toggle" id="lantern-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span><span class="tool-state">Night</span></button>
+        <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation"><i></i><i></i></button>
+      </div>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="./index.html#collection">Collection</a>
+      <a href="./index.html#studio">Studio</a>
+      <a href="./index.html">Return to the hall ↗</a>
+      <a href="https://www.instagram.com/mahya_nazzz/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="https://www.threads.com/@mahya_nazzz" target="_blank" rel="noopener noreferrer">Threads ↗</a>
+    </nav>
+
+    <main id="main-content">
+      <section class="story-threshold" id="story-scene" aria-labelledby="story-heading">
+        <figure class="story-art"><div class="gallery-arch"><img src="./public/experience/ruins-canvas-standing.jpeg" alt="Concept artwork of a painter in a ruined studio." width="2688" height="1512" /></div><figcaption>STUDIO STUDY / CONCEPT ART</figcaption></figure>
+
+        <div class="story-layout-grid">
+          <article class="story-instrument">
+            <p class="story-overline"><span id="story-number">FRAGMENT 01</span><span class="story-orb" aria-hidden="true"></span><span id="story-kind">IMAGINATIVE REFLECTION</span></p>
+            <h1 id="story-heading" tabindex="-1">The room <br />keeps <em>changing.</em></h1>
+            <p class="story-prose" id="story-prose" aria-live="polite">A ruined studio is only a way into the picture. The art is not the storm around it; it is the act of looking closely, then deciding what to carry forward.</p>
+            <p class="story-source" id="story-source">An imaginative reflection on art and culture, not a private memory.</p>
+            <div class="story-actions">
+              <button class="story-primary" id="story-draw" type="button"><span>DRAW ANOTHER THREAD</span><i aria-hidden="true">↗</i></button>
+              <button class="story-voice" id="story-voice" type="button" aria-pressed="false"><span aria-hidden="true">◖</span><b id="voice-label">READ ALOUD</b></button>
+            </div>
+            <p class="story-voice-note" id="voice-note">Optional speech uses the browser's own voice, not Mahia's. Nothing plays until you ask.</p>
+          </article>
+
+          <div class="story-index-rail">
+            <span>SELECT A FRAGMENT</span>
+            <div class="story-index-buttons" role="group" aria-label="Choose a story fragment">
+              <button type="button" class="fragment-index is-selected" data-story-index="0" aria-label="Story fragment 1" aria-pressed="true">01</button>
+              <button type="button" class="fragment-index" data-story-index="1" aria-label="Story fragment 2" aria-pressed="false">02</button>
+              <button type="button" class="fragment-index" data-story-index="2" aria-label="Story fragment 3" aria-pressed="false">03</button>
+              <button type="button" class="fragment-index" data-story-index="3" aria-label="Story fragment 4" aria-pressed="false">04</button>
+              <button type="button" class="fragment-index" data-story-index="4" aria-label="Story fragment 5" aria-pressed="false">05</button>
+              <button type="button" class="fragment-index" data-story-index="5" aria-label="Story fragment 6" aria-pressed="false">06</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="threshold-footer">
+          <button class="weather-switch" id="storm-toggle" type="button" aria-pressed="true" aria-label="Toggle storm rain and distant lightning">
+            <span class="weather-icon" aria-hidden="true">⚡</span>
+            <span>STORM <b id="storm-state">ON</b></span>
+          </button>
+          <a class="story-exit" href="./index.html#entrance">RETURN TO THE HALL <span aria-hidden="true">↖</span></a>
+        </div>
+      </section>
+
+      <section class="story-footnote content-frame" aria-labelledby="story-footnote-title">
+        <div class="room-index reveal"><span>NOTE</span><span>THE LINE BETWEEN STORY AND RECORD</span></div>
+        <div class="story-footnote-grid">
+          <h2 class="editorial-title reveal" id="story-footnote-title">Fiction for the <em>room.</em><br />Facts for the <em>record.</em></h2>
+          <div class="story-footnote-copy reveal">
+            <p>These fragments are short reflections on art and culture, with limited public-profile details identified as such. One paraphrases a visible Threads anecdote about a rider who spent about four hours drawing Mahia's portrait. Another reflects the user-supplied biographical facts.</p>
+            <p>The ruined-studio pictures are user-supplied concept art. They are presented as an imagined environment, not evidence that these scenes happened or that the figures are documentary photographs of Mahia.</p>
+            <p>The moonlit landscape, Mahia's portrait, and the Hellcat Imagine Studio mark were supplied for this project and are kept as separate original image files.</p>
+            <div class="social-links">
+              <a href="https://www.threads.com/@mahya_nazzz" target="_blank" rel="noopener noreferrer">THREADS <span aria-hidden="true">↗</span></a>
+              <a href="https://www.instagram.com/mahya_nazzz/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon content-frame">
+      <span>THE STORY CHAMBER <i>×</i> MAHIA NAZ</span>
+      <span>IMAGINED ATMOSPHERE / SOURCE-AWARE STORIES</span>
+      <a href="#story-scene">RETURN TO THE ROOM ↑</a>
+      <a class="studio-credit" href="./index.html#studio" aria-label="Hellcat Imagine Studio portfolio gift credit; jump to studio">
+        <img src="./public/studio/hellcat-logo.jpeg" alt="Hellcat Imagine Studio mark" width="1280" height="853" loading="lazy" decoding="async" />
+        <span>A GIFT FROM <b>HELLCAT IMAGINE STUDIO</b></span>
+      </a>
+    </footer>
+
+    <div class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-heading" aria-describedby="entry-description" hidden>
+      <div class="castle-stage" aria-hidden="true"><div class="castle-frame"></div><div class="castle-leaf castle-left"></div><div class="castle-leaf castle-right"></div></div>
+      <div class="entry-content">
+        <img class="entry-signature" src="./public/experience/mahia-signature.svg" alt="" width="130" height="36" />
+        <p class="entry-overline">MAHIA NAZ <span>·</span> THE STORY CHAMBER</p>
+        <h2 id="entry-heading">Listen to what<br />the image <em>doesn't say.</em></h2>
+        <p class="entry-note" id="entry-description">Short, source-aware fragments. Narration stays silent until you start it.</p>
+        <button class="entry-button" id="enter-hall" type="button"><span>OPEN THE CHAMBER</span><i aria-hidden="true">↗</i></button>
+        <p class="entry-foot">NO AUTOPLAY AUDIO <span>·</span> MOVE AT YOUR OWN PACE</p>
+      </div>
+    </div>
+  </body>
+</html>

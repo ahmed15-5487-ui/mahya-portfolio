@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#19151b">
+ <meta name="description" content="The Painted Hall, a visual portfolio of portraits, exhibition visits and painting studies by Mahia Naz.">
+ <title>The Painted Hall — Mahia Naz</title>
+ <link rel="icon" href="./rose.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./style.css">
+ <script src="./gallery-data.js" defer></script>
+ <script src="./app.js" defer></script>
+</head>
+<body>
+ <a class="skip" href="#collection">Skip to collection</a>
+ <header class="header">
+  <div class="header-inner">
+   <a class="brand" href="#entrance" aria-label="Mahia Naz, home"><img src="./signature.svg" alt=""><span>MAHIA NAZ<small>ARTIST PORTFOLIO</small></span></a>
+   <nav class="nav" id="navigation" aria-label="Main navigation">
+    <a href="#collection">Collection</a><a href="#collection" data-filter="Exhibitions">Exhibitions</a><a href="#studio">Studio</a><a href="./story.html">Story chamber</a>
+   </nav>
+   <div class="header-actions">
+    <button class="theme" id="theme" type="button" aria-label="Switch to light theme" title="Switch color theme"><span aria-hidden="true">◐</span></button>
+    <button class="menu" id="menu" type="button" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+   </div>
+  </div>
+ </header>
+ <main>
+  <section class="hero" id="entrance" aria-labelledby="hero-title">
+   <div class="hero-inner">
+    <div class="hero-copy">
+     <div class="eyebrow"><span class="line"></span> PRIVATE VIEW <span class="dot">✦</span> 01</div>
+     <h1 id="hero-title">The Painted<br><i>Hall.</i></h1>
+     <p class="hero-description">A visual portfolio by Mahia Naz. Portraits, exhibitions and moments in the studio.</p>
+     <div class="hero-links"><a class="primary" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a><a class="subtle" href="#studio">Visit the studio <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div class="hero-visual">
+     <img class="hero-rose" src="./rose.svg" alt="" aria-hidden="true">
+     <figure class="portrait-frame">
+      <div class="arch"><img id="hero-photo" src="./media/01-900.webp" alt="Portrait against an ornate doorway" fetchpriority="high"></div>
+      <figcaption><span id="hero-caption">Gilded doorway</span><span>PORTRAIT STUDY</span></figcaption>
+     </figure>
+     <div class="slide-controls" aria-label="Portrait controls">
+      <button id="prev-slide" type="button" aria-label="Previous portrait">←</button><span id="slide-count" aria-live="polite">01 / 03</span><button id="next-slide" type="button" aria-label="Next portrait">→</button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="collection section" id="collection" aria-labelledby="collection-title">
+   <div class="section-heading">
+    <div><div class="eyebrow"><span class="line"></span> THE ARCHIVE</div><h2 id="collection-title">Selected <i>works.</i></h2></div>
+    <p>Explore portraits, exhibition views and painting details from the collection.</p>
+   </div>
+   <div class="filter-bar" role="group" aria-label="Filter collection">
+    <button type="button" data-category="All" aria-pressed="true">All works <span>50</span></button>
+    <button type="button" data-category="Portraits" aria-pressed="false">Portraits</button>
+    <button type="button" data-category="Exhibitions" aria-pressed="false">Exhibitions</button>
+    <button type="button" data-category="Art &amp; process" aria-pressed="false">Art &amp; process</button>
+   </div>
+   <div class="gallery" id="gallery"></div>
+   <noscript><p>Enable JavaScript to browse the full collection.</p></noscript>
+   <div class="more-row"><span id="shown" aria-live="polite"></span><button class="outline" id="more" type="button">View all 50 works <span aria-hidden="true">↓</span></button></div>
+  </section>
+  <section class="studio section" id="studio" aria-labelledby="studio-title">
+   <div class="studio-layout">
+    <div class="studio-images">
+     <button class="studio-main" type="button" data-open="07" aria-label="View With the canvas"><img src="./media/07-900.webp" alt="A woman holding a painted canvas" loading="lazy"></button>
+     <button class="studio-detail" type="button" data-open="49" aria-label="View canvas detail"><img src="./media/49-900.webp" alt="Detail of the painted canvas" loading="lazy"></button>
+    </div>
+    <div class="studio-copy">
+     <div class="eyebrow"><span class="line"></span> 03 / STUDIO NOTES</div>
+     <h2 id="studio-title">At the <i>canvas.</i></h2>
+     <p>A closer look at the painting, from the finished canvas to the colors left on the hand.</p>
+     <a class="outline" href="#collection" data-filter="Art &amp; process">Explore art &amp; process <span aria-hidden="true">↗</span></a>
+    </div>
+   </div>
+  </section>
+ </main>
+ <footer class="footer">
+  <div><strong>Mahia Naz</strong><span> The Painted Hall</span></div>
+  <div class="footer-links"><a href="https://www.instagram.com/mahya_nazzz/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.threads.com/@mahya_nazzz" target="_blank" rel="noopener noreferrer">Threads ↗</a><a href="#entrance">Back to top ↑</a></div>
+ </footer>
+ <dialog id="lightbox" aria-label="Collection image viewer">
+  <div class="viewer">
+   <button class="close" id="close-viewer" type="button" aria-label="Close image viewer">×</button>
+   <div class="viewer-image"><img id="viewer-photo" alt=""></div>
+   <div class="viewer-bar"><button id="viewer-prev" type="button" aria-label="Previous image">←</button><div><strong id="viewer-title"></strong><span id="viewer-meta"></span></div><button id="viewer-next" type="button" aria-label="Next image">→</button></div>
+  </div>
+ </dialog>
+</body>
+</html>
